@@ -1,0 +1,29 @@
+{
+  "summaries": [
+    {
+      "id": "s1",
+      "gist": "what this summary is about",
+      "aliases": [
+        "alternative surface form"
+      ],
+      "text": "what the document says about this subject, summarized concisely, saying who says each point and in what sense"
+    },
+    {
+      "id": "s2",
+      "gist": "what this summary is about",
+      "text": "what the document says about this subject, summarized concisely, saying who says each point and in what sense"
+    }
+  ],
+  "links": [
+    {
+      "id": "l1",
+      "members": ["s1", "s2"],
+      "label": "relationship in words",
+      "polarity": "asserted | negated | ambiguous",
+      "attribution": "finding | background | expectation | speculation | procedure",
+      "rationale": {
+        "basis": "stated | inferred"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+Given an input text, please extract a KG from the text and represent the KG with triples formatted with ("subject", "predicate", "object"), each triplet in a line. Please note that this is an EXTRACTION task, so DO NOT care about whether the content of the candidate answer is factual or not, just extract the triplets from it. Importantly, ensure that the extracted KG does not contain overlapping or redundant information. Each piece of information should be represented in the KG only once, and you should avoid creating triplets that are simply the inverse of another triplet. For example, if you extract the triplet ("John", "owns", "Car"), do not also include ("Car", "owned by", "John") as it represents the same information in reverse.
+
+Clarification on redundancy: First, Do not create triplets that reverse the subject and object to state the same fact. Next, Ensure each fact is represented uniquely in the simplest form, and avoid creating multiple triplets that convey the same information.
+
+Here are some in-context examples:
+
+### Input:
+Optimus (or Tesla Bot) is a robotic humanoid under development by Tesla, Inc. It was announced at the company's Artificial Intelligence (AI) Day event on August 19, 2021.
+
+### KG:
+("Optimus", "is", "robotic humanoid")
+("Optimus", "under development by", "Tesla, Inc.")
+("Optimus", "also known as", "Tesla Bot")
+("Tesla, Inc.", "announced", "Optimus")
+("Announcement of Optimus", "occurred at", "Artificial Intelligence (AI) Day event")
+("Artificial Intelligence (AI) Day event", "held on", "August 19, 2021")
+("Artificial Intelligence (AI) Day event", "organized by", "Tesla, Inc.")
+
+### Input:
+The song "Here Comes the Boom" was originally released by American rock band Nelly in 2002 for the soundtrack of the film "The Longest Yard."
+
+### KG:
+("The song 'Here Comes the Boom'", "originally released by", "American rock band Nelly")
+("The song 'Here Comes the Boom'", "released in", "2002")
+("The song 'Here Comes the Boom'", "featured in", "soundtrack of the film 'The Longest Yard'")
+("American rock band Nelly", "released", "The song 'Here Comes the Boom'")
+("The Longest Yard", "had soundtrack featuring", "The song 'Here Comes the Boom'")
+
+
+Now generate the KG for the provided input text:
+
+### Input:
+{input_text}
+
+### KG:

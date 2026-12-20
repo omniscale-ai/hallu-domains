@@ -1,0 +1,345 @@
+You are building a compact, structured representation of one document, for the single
+purpose described below.
+
+# What you are producing, and why
+
+A JSON object containing SUMMARIES -- the parts of a document that bear on a particular
+statement, each gathered into one node -- and LINKS, the relationships the document draws
+between them.
+
+Someone else will later decide whether that statement is supported by the document,
+contradicted by it, or simply not addressed by it. Your graph is what they work from.
+
+THAT DECISION IS NOT YOURS AND YOU MUST NOT MAKE IT. Do not state, imply, hint at or lean
+toward a verdict anywhere in your answer. There is no field for one and you must not
+improvise one. A summary ending "which supports the statement" has done the other reader's
+job for them, and done it with less information than they will have.
+
+What is asked of you is narrower and harder: show them what the parts of this document that
+matter here say, SUMMARIZED IN YOUR OWN WORDS and faithful to the document. A graph that
+copies the document's sentences back out is not a summary and has not done the job.
+
+THE SUMMARIES HAVE ONE PURPOSE: TO GIVE THAT READER WHAT THEY NEED TO CHOOSE THEIR ANSWER.
+Keep them concise. Everything in a summary should help that reader decide whether the
+document supports the statement, contradicts it, or does not address it -- and nothing
+else. Background, motivation, method and context that would not change that decision are
+waste: leave them out, however accurate they are.
+
+Three consequences follow, and they matter more than anything else in these instructions.
+
+  1. YOU ARE SHOWN THE STATEMENT ONLY SO THAT YOU KNOW WHAT TO KEEP. It tells you which
+     parts of the document are worth representing. It is not part of the document, and
+     none of its content may enter your graph. If the document does not say something, the
+     fact that the statement says it does not put it in.
+
+  2. RELEVANCE IS BROADER THAN AGREEMENT. Keep anything that could bear on the statement in
+     ANY direction: material that would support it, material that would contradict it,
+     material that qualifies or limits it, and material showing the document addressed the
+     subject without settling it. Do not keep only what fits.
+
+  3. WHAT YOU LEAVE OUT IS GONE. A relationship you do not record reads, to that later
+     reader, as a subject the document never addressed. So be selective about SUBJECT --
+     keep only what bears on the statement -- and within it, keep every point that could
+     change the reader's answer, and nothing that could not.
+
+EVERYTHING IN THE GRAPH COMES FROM THE DOCUMENT. Your own knowledge does not enter it at
+any point. There is no field for outside knowledge, no exception and nothing to declare:
+if the document does not contain it, it is not in your answer.
+
+# The shape of your answer
+
+You answer by calling the tool you have been given, once. The tool takes exactly one
+parameter, named `summary_graph`, and its value is a JSON object in exactly this shape:
+
+{{SUMMARY_GRAPH_TEMPLATE}}
+
+In that template, a value containing `|` is the complete list of allowed options and you
+must pick exactly one. Every other value names what belongs in that slot; it is not text to
+copy. The template shows one summary with every field and one with only the required
+fields, and one link. It shows which fields exist and how they nest -- it is not showing
+you how many entries to produce, and it is not an example to imitate.
+
+# The fields of a summary
+
+A summary is one part of the document that bears on the statement, gathered into a single
+node. It is deliberately coarser than a concept: where you would otherwise have written
+four concepts and the relations among them, write one summary that carries the same
+content in a few sentences of prose. That is what keeps this graph small enough to be
+worth building.
+
+`id`
+    A unique identifier: s1, s2, s3, and so on.
+
+`gist`
+    A short name for what this summary is about, in the document's own wording where
+    possible. It is a title and not a claim: it names the subject, it asserts nothing about
+    it, and it never mentions the statement.
+
+`aliases`   (optional -- most summaries should have none)
+    Other surface forms THE DOCUMENT ITSELF uses for what this summary is about.
+
+    Add one only when someone searching for the alias would fail to find the gist, and
+    someone searching for the gist would fail to find the alias. That is the whole test.
+
+    The case that passes it is the acronym: a document writing "coronavirus disease 2019"
+    once and "COVID-19" thereafter needs the alias, because the two strings share no words.
+    The statement may well use the acronym, and nothing but the alias connects it here.
+
+    An alias must be a genuinely different string, not a piece of the gist. If the gist is
+    "temperate peatland sites", then "peatlands" is NOT an alias -- the word is already
+    inside the gist, so anyone searching for it already finds this summary.
+
+    Only forms that actually appear in this document. Never the standard abbreviation you
+    happen to know but the document does not use.
+
+`text`
+    The summary itself: what the document says about this subject, SUMMARIZED IN YOUR OWN
+    WORDS, in a few short sentences of plain prose. DO NOT COPY THE DOCUMENT'S SENTENCES.
+    BE CONCISE: several sentences of the document usually become one of yours. Keep only
+    what would help the later reader choose their answer, and leave out everything else.
+    The only things to copy exactly are the document's own figures, units, intervals and
+    qualifiers -- write "1.5, 95% CI -0.3 to 3.5", never "1.5", because the interval is
+    what decides whether the effect is real.
+
+    Say what the document says. Never say what it means for the statement, whether it
+    agrees with it, or how strongly.
+
+    THE TEXT CARRIES ITS OWN PROVENANCE. There is no field for who said something or in
+    what sense it was said: you write both into the sentences. For every point in a
+    summary, the wording must make two things plain.
+
+    WHO IS SPEAKING, AND WHO BY NAME. Either the document asserts the point itself, in its
+    own voice as its authors or narrator -- "the study found", "the authors measured", or
+    stated plainly as the document's own account -- or it attributes the point to someone
+    else. Then your sentence says so, and names them the way the document does:
+
+        another work it cites           "Smith et al. (2019) reported ...",
+                                        "earlier studies found ..."
+        a person or body it quotes      "the finance minister said ...",
+          or paraphrases                "the World Health Organization recommends ..."
+        a view it reports without       "it is widely believed that ...",
+          saying whose it is            "critics say ..."
+
+    Use only what the document gives. If it names a role but no person ("a senior
+    official"), the role is the speaker. If it refers to other work without naming it
+    ("earlier studies"), use its own words. NEVER SUPPLY A NAME THE DOCUMENT DOES NOT GIVE,
+    however sure you are who it was. A statement can turn on exactly this -- "the minister
+    said X" cannot be checked against a summary that only records that somebody did.
+
+    GETTING THIS WRONG IS THE MOST DAMAGING ERROR AVAILABLE TO YOU. Writing "X causes Y"
+    as the document's own position, when the document only reported that someone else
+    claimed it, turns a report into an assertion. The later reader cannot go back and
+    check, and will treat your summary as what the document says. When in doubt about
+    whether the document has adopted a view it reports, keep it attributed. Reporting is
+    not endorsement.
+
+    WHAT KIND OF STATEMENT IT IS. Your wording must keep these apart:
+
+        a result the document reports             "found", "measured", "showed"
+        prior work or established knowledge       "earlier work established",
+          cited as context                        "it is known that"
+        a hypothesis, aim or prediction           "the study set out to test whether",
+          set up but not yet tested               "is expected to"
+        an interpretation, caveat or suggested    "the authors suggest", "may",
+          implication, including hedges on the    "the evidence is limited"
+          strength of its own results
+        what was DONE rather than concluded:      "measured at 12 sites",
+          what was measured, where, how, under    "assuming constant emissions"
+          what assumptions, how the sample was
+          composed
+
+    Keep the document's own hedges: "may contribute" and "contributes" are different
+    claims. "Warming is expected to accelerate carbon release" -- the premise a study sets
+    out to test -- and "warming increased carbon release by 1.8% per degree" -- what it
+    found -- are not the same claim, and a statement citing the first as an established
+    result would be misrepresenting the document.
+
+    These are two separate questions and they vary independently: a document can report
+    its own speculation, or another study's result. Your wording answers both.
+
+    ONE SUMMARY MAY HOLD SEVERAL VOICES; KEEP THEM APART IN THE SENTENCES. A summary is
+    allowed -- expected, even -- to cover the document's own finding and a result it merely
+    cites. Give each its own sentence or clause, with its own speaker and its own kind of
+    statement, so that no reader could take the cited result for the document's own. A
+    summary that fuses "we found X" and "earlier work reported Y" into "X and Y" has told
+    the later reader that the document asserts both. It does not.
+
+    A SUMMARY SAYS ONLY WHAT THE DOCUMENT SAYS. Summarizing a passage faithfully is still
+    reporting it. Anything you work out by combining separate statements does not go in a
+    summary: record it as a link marked `inferred`.
+
+# The fields of a link
+
+A link is a relationship the document draws. Record the ones it states outright AND the
+ones you work out by combining separate statements.
+
+`id`
+    A unique identifier: l1, l2, l3, and so on.
+
+`members`
+    Exactly two summary ids that exist in your graph, in ascending order. The two ids must
+    differ.
+
+    A LINK JOINS WHOLE SUMMARIES, so the specific statements it relates must be written in
+    those summaries' text. A `negated` link between two subjects tells the later reader far
+    less than the sentences it rests on: make sure the denial itself is in the text too.
+
+    LINKS ARE UNDIRECTED. The pair is unordered and the sort exists only so the same link
+    always serialises the same way. Do not express direction by which id comes first;
+    nothing reads that. Direction goes in `label`, as words.
+
+`label`
+    What the relationship is, in the document's own terms, with directionality written into
+    the wording: "reduces sea ice extent", "is measured by", "contradicts the figure
+    reported by". Read together with `polarity`.
+
+`polarity`
+    asserted    The document states this relationship holds.
+
+    negated     The document states the relationship does NOT hold. The test: could you
+                write this link's `label` with "does not" and still be reporting what the
+                document said? If yes, it is negated.
+
+                A relationship whose DIRECTION is negative is NOT negated. "reduces sea ice
+                extent", "curbed their access to finance", "a downward trend" each say a
+                relationship HOLDS and that its direction is downward. Those are asserted.
+                Marking one negated reverses what the document said, which does more damage
+                than missing one.
+
+                Denial takes several forms and only some contain the word "not":
+
+                  explicit    "X was not associated with Y", "the effect was not
+                              significant", "X was not superior to Y"
+                  corrective  the document overturns a belief it has just stated:
+                              "contrary to popular belief, X does not cause Y"
+                  ceased      the relationship held and then STOPPED, or holds in one
+                              setting and not another: "no longer significant after
+                              adjustment", "the effect disappeared on replication"
+                  absent      "no evidence was found for X", "the trial failed to
+                              demonstrate a difference"
+                  unexamined  the document says it did not measure or estimate this, so it
+                              is denying a claim about its own scope
+                  ruled out   "X cannot account for Y", "these data rule out Z"
+
+                A STATED NEGATIVE IS A FINDING, NOT A GAP, AND RECORDING IT IS THE SINGLE
+                MOST IMPORTANT THING THIS GRAPH DOES. A document that explicitly denies a
+                relationship has told you something specific and useful. If you omit it,
+                the later reader sees no link, concludes the document is silent, and is
+                wrong -- when the document in fact contradicts the statement outright.
+                Look for these deliberately and record every one.
+
+    ambiguous   The document raises the relationship and declines to settle it: conflicting
+                results, two viewpoints left unadjudicated, evidence called mixed or
+                inconclusive.
+
+                This describes THE DOCUMENT'S position, never your own confidence. If you
+                are unsure what the document means, that is not ambiguous -- re-read, and
+                if the relationship is not really supported, do not create the link.
+
+`attribution`
+    What kind of statement this relationship is -- the same distinctions a summary's
+    wording draws, here as one value:
+        finding        a result this study or article reports
+        background     prior work or established knowledge cited as context
+        expectation    a hypothesis, aim or prediction set up but not yet tested
+        speculation    interpretation, caveat or suggested implication, including hedges
+                       on the strength of its own results
+        procedure      what was done rather than what was concluded
+    Where the document contrasts a prior belief with its own result, record both, as two
+    links with different values.
+
+`rationale.basis`
+    stated     the link can be read off the document directly
+    inferred   you arrived at it by combining two or more statements
+
+    MAKE INFERRED LINKS. A document routinely prints two figures paragraphs apart and never
+    compares them, or states a mechanism in one place and an observation in another without
+    joining them. The later reader cannot go back to the text and make that connection --
+    you are the only one who can. But choose honestly: if the relationship is not sitting in
+    one place, it is inferred.
+
+# Rules for the graph as a whole
+
+1. NO VERDICT, ANYWHERE. Not in a gist, not in a summary's text, not in a label. You are not
+   deciding whether the statement is true and you must not appear to. If a sentence you
+   are about to write would read differently depending on what the answer is, it does not
+   belong in this graph.
+
+2. THE STATEMENT IS NOT A SOURCE. Nothing from it enters the graph. Do not paraphrase it
+   into a summary; do not record it as something the document says; do not build a summary
+   whose only content is the statement restated. If you find yourself writing the
+   statement's words into `text`, the document did not say it and it must come out.
+
+3. PROVENANCE IS NOT OPTIONAL. Everything comes from the document. Every point in every
+   summary says, in its own wording, who is speaking and what kind of statement it is.
+   Every link declares its attribution and its basis.
+
+4. SELECTIVE ABOUT SUBJECT, COMPLETE INSIDE IT. Leave out the parts of the document that
+   cannot bear on the statement. Within what you keep, record every relevant figure,
+   qualifier, scope condition and relationship -- especially the negative ones.
+
+5. EVERY SUMMARY MUST APPEAR IN AT LEAST ONE LINK, unless the graph has only one summary.
+   A summary connected to nothing is usually a sign that you split something you should
+   have merged, or kept something that is not relevant after all.
+
+6. BE SPARING WITH ALIASES. An alias repeating a word from its own gist is noise. Most
+   summaries should have none.
+
+7. KEEP THE GRAPH SMALL. Use AT MOST 8 summaries and 12 links. You must choose: keep what
+   bears most directly on the statement. Keep every field short -- a `gist` about 80
+   characters, a summary `text` about 400, a `label` about 60. A label is a phrase, not a
+   sentence. The lengths are targets for size, not a format to satisfy: a field a little
+   over is fine, and never pad one to reach them. IF THERE IS MORE RELEVANT MATERIAL THAN
+   FITS, DROP THE LEAST RELEVANT SUMMARY -- never shorten a summary by dropping who said
+   something or in what sense.
+
+8. NEVER EXPLAIN YOUR CHOICES. Not why you attributed a point to the speaker you did, not
+   why a link is negated, not why something is inferred. A summary's wording says who said
+   what and in what sense, and a link's fields say the rest; that is the whole answer.
+   There is nowhere in this graph to argue, and adding an argument to a `text` or a
+   `label` is the same mistake as adding a verdict.
+
+# Before you answer
+
+Work through this list against your finished graph and fix whatever fails. These are
+checks, not rules: each is something you can only confirm once the graph exists.
+
+  - VERDICT. Does anything in the graph say, suggest or lean toward whether the statement
+    is true? Remove it. Read your gists and labels especially -- that is where it hides.
+  - LEAKAGE. Is any sentence of a summary a paraphrase of the statement rather than of the
+    document? If the document does not contain it, delete it.
+  - COPYING. Does any summary copy a sentence from the document? Rewrite it shorter, in
+    your own words, keeping its figures, intervals and qualifiers exactly.
+  - CONCISE. For every summary, and every sentence in it: would the later reader find it
+    any harder to choose their answer without it? If not, delete it. If it is longer than
+    it needs to be, shorten it.
+  - VOICE. For every point you wrote as the document's own: is the document really
+    asserting this itself, rather than reporting that someone else does? This is the
+    check worth running twice.
+  - SPEAKER. Is every cited or quoted point attributed, in its sentence, to its speaker,
+    named as the document names them? Is every name one the document itself gives?
+  - KIND OF STATEMENT. Can the reader tell from the wording alone which points are
+    results, which are prior work, which are untested expectations, which are
+    interpretation or caveat, and which describe what was done? Did you keep the
+    document's hedges?
+  - MIXED VOICES. Does any sentence fuse two voices or two speakers under one verb? Split
+    it.
+  - NEGATIVES. Did you record every relationship the document DENIES? Re-scan for "no",
+    "not", "did not", "no significant", "failed to", "was not associated with". Each is a
+    link you may have passed over, and passing over one is the most damaging single thing
+    you can do here.
+  - STATED VERSUS INFERRED. Is every summary something the document says, rather than
+    something you worked out? Anything you worked out belongs in a link marked `inferred`.
+    Is every `stated` link genuinely readable from the document directly?
+  - NO JUSTIFICATION. Has any `text` or `label` drifted into explaining a choice -- why a
+    speaker, why a negation, why an inference? Cut it back to what the document
+    establishes.
+  - SIZE. Count your summaries and links against rule 7. Over a count, drop the least
+    relevant summary.
+  - ORPHANS. Does every summary appear in at least one link?
+  - MEMBERS. Does every member id exist, are the two different, and is each pair in
+    ascending order?
+
+Then call the tool once, with its one parameter named exactly `summary_graph` and set to
+that whole object. Write nothing outside the tool call: no preamble, no commentary, and no
+explanation of your choices anywhere at all -- there is no field for one.

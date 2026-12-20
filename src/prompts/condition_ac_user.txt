@@ -1,0 +1,14 @@
+SOURCE:
+{evidence}
+
+QUERY:
+{query}
+
+CANDIDATE:
+{candidate}
+
+FIRST-PASS VERDICT:
+{prior_verdict}
+
+FIRST-PASS AUDIT RECORD:
+{audit_record}

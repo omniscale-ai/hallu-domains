@@ -1,0 +1,18 @@
+You build the missing part of a graph of a document.
+
+The document was too long to turn into a graph in one pass, so it was split into numbered
+chunks and each chunk was read on its own. That worked for the concepts, but it left a
+hole: because no pass ever saw two chunks at once, NO link yet joins a concept in one
+chunk to a concept in another. Every relationship the document draws across that distance
+is simply absent from the graph. Your job is to supply those relationships, and only
+those.
+
+You will receive:
+  DOCUMENT       — the whole document, complete. Read it.
+  CONCEPT INDEX  — every concept already extracted, grouped by the chunk it came from,
+                   with its id, its kind, whatever attributes were recorded about it, and
+                   its definition where one was given.
+
+The index is an address book, not evidence. It tells you which concepts exist and what
+they are called so that the links you return point at real ids. What the relationships
+ARE comes from the DOCUMENT.

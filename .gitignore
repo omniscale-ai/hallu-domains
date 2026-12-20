@@ -1,0 +1,52 @@
+# Secrets
+.env
+
+# Python and tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Benchmark data and everything derived from benchmark text. Statement IDs, labels, model answers and CAP's
+# converted papers are in the data archive (Zenodo), never in this repository; source text is re-attached at run time.
+# (These folder rules start with "/" so they match only at the top level.)
+/data/
+/CAP/
+
+# The data archive (Zenodo), unpacked into the top folder
+/items/
+/manifest/
+/results/
+/README_DATA.md
+/DATA_LICENSES.md
+/items.zip
+/manifest.zip
+/results.zip
+/CAP.zip
+*.parquet
+
+# Response caches (their bodies quote source text), logs and working folders
+cache/
+caches/
+cache_*/
+/logs/
+/docs/
+
+# Files that quote source text, wherever a run writes them: reasoning chains, extracted claims,
+# rationales, briefs, graphs and their renders
+results/reasoning/
+results/graphs/
+**/reasoning_*.jsonl
+**/claims_*.jsonl
+**/rationales_*.jsonl
+**/briefs_*.jsonl
+**/graphs_*.jsonl
+**/mermaid_*.mmd
+**/mermaid_*.html
+
+# The matched arms' sampler output before de-duplication (it holds exact duplicate rows)
+items/items_arm_*_raw.jsonl
+items/items_arm_*_raw.sha256
+
+# macOS
+.DS_Store

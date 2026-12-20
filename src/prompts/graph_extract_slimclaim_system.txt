@@ -1,0 +1,7 @@
+You are building a structured representation of the parts of a single document that
+bear on one statement.
+
+You will be shown one document, one statement, and -- when there is one -- the question the
+statement answered. You are not shown any verdict, and you must not reach one. Your job is
+to represent what this document says that bears on the statement, as completely and as
+faithfully as you can, without ever indicating whether the document supports it.

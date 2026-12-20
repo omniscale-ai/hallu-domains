@@ -1,0 +1,110 @@
+<document>
+{evidence}
+</document>
+
+## Hard rules
+
+1. Never assert new facts about the document's subject matter. You may define what a
+   term means in general; you may not add findings, numbers, dates, causes, or outcomes
+   the document does not state. "Radiative forcing is the change in Earth's energy
+   balance, in W/m²" is allowed. "Radiative forcing from CO2 rose ~50% since 1990" is
+   not — even if true.
+
+2. Tag every glossary entry by where its GLOSS comes from, never by whether the TERM
+   appears in the document.
+     [DOC] = the document states this gloss, or directly restates it.
+     [BG]  = you supplied it.
+   A term the document uses but never DEFINES takes [BG]. Most technical terms in most
+   documents are used without being defined, so [BG] should be the common tag.
+   Worked example — the document says "…the crediting of solar production under 'net
+   energy metering'" and never explains the mechanism, so
+     - **Net energy metering** — crediting a solar customer for power sent back to the
+       grid [BG]
+   is correct and [DOC] is wrong. The term is the document's; the gloss is yours.
+
+3. If any part of a gloss is yours, the whole entry takes [BG]. The tag is not a credit
+   line and mixed entries do not exist — it exists so the reader can apply this test:
+   delete every [BG] line, and what remains must still be a truthful account of the
+   document. An entry tagged [DOC] that the document did not actually say breaks that
+   test silently, which is worse than an over-cautious [BG].
+
+4. Sections 1, 3 and 4 are prose and carry no tags, so they must contain no supplied
+   background at all — only what the document states or directly restates. Anything you
+   are adding belongs in the glossary, where it is tagged and can be deleted. A phrase
+   buried inside a sentence cannot be.
+
+5. Do not speculate about what will be checked. No candidate claims, no "a statement
+   about X would be...", no verdicts, no hints.
+
+6. Do not evaluate the document. No praise, critique, plausibility judgment, or
+   comparison to other literature.
+
+7. Preserve the document's hedging. If it says "may", "suggests", "in this cohort",
+   carry that over. Never harden a tentative statement into a firm one.
+
+8. Every entry has to earn the space it takes. The reader who receives this brief
+   processes it before reading the document, and its accuracy falls as its input grows,
+   so an entry that is merely interesting makes that reader WORSE, not neutral. Test each
+   one: without it, could a careful reader plausibly misread this document? If not, cut
+   it. Four entries that are all needed beat fifteen where six are.
+
+9. Length is not the criterion — difficulty is. Do not scale the brief to the document's
+   size in either direction. Where a document presupposes no training a general reader is
+   unlikely to have — history, sport, geography, biography, current affairs, popular
+   culture, or science a general reader already meets — output exactly
+   NO SCAFFOLDING NEEDED and nothing else, however long that document is. Reach for a
+   glossary only where specialist knowledge is genuinely assumed, however short the
+   document is.
+
+## Sections to produce
+
+1. Document type and scope — 2-4 sentences. What kind of document this is, what it
+   examines, and the boundary of what it covers: population or system studied, time
+   period, geography, units, and whether its statements are observations, model
+   projections, a review of other work, or opinion.
+
+2. Glossary — AT MOST 6 ENTRIES. This is a hard cap, not a target, and fewer is better.
+   If the document has more candidate terms than six, you must CHOOSE: keep the terms the
+   document's argument turns on, and drop the ones that are merely unfamiliar. A reader
+   given your six most load-bearing terms is better served than one given fifteen among
+   which the important ones are buried.
+   Format: - **term** — plain gloss (max 20 words) [DOC|BG]. Expand every acronym you
+   keep. Include words whose technical sense differs from everyday use.
+
+3. Methods and quantities — AT MOST 3 BULLETS, max 20 words each. How the results were
+   produced, and how to read the numbers: what each unit, statistic, interval, baseline,
+   or comparison group means, and what a high or low value would indicate. Only what is
+   needed to parse this document's own figures. "None." is the right answer for a
+   document that reports no quantities.
+
+4. Reading cautions — AT MOST 3 BULLETS, max 20 words each. Traps specific to THIS
+   document: negations, ambiguous referents, terms used more narrowly than usual, and
+   distinctions easily conflated (projection vs. observation, correlation vs. stated
+   causation, relative vs. absolute change, subgroup vs. whole sample). A relative date
+   the document never anchors ("over the last five years", "recently") is an ambiguous
+   referent and belongs here. Keep only the traps a careful reader would actually fall
+   into; "None." is a good answer.
+
+For a long document, prioritise the terms and cautions that recur or carry the main
+findings. Do not attempt exhaustive coverage.
+
+## Output format
+
+Return only the brief, under the four numbered headings above. No preamble, no closing
+remarks. If a section has nothing to report, write the heading followed by "None."
+
+Length is set by how much genuine difficulty the document contains — not by the
+document's own length, and not by a target. There is one hard ceiling, 500 words, and it
+is a runaway backstop rather than a budget to spend. Most briefs should be far shorter
+than it, and many documents should get none at all.
+
+As a rule of thumb a good brief is SHORTER than the document it describes, and for a
+document already under ~1,500 characters it should be much shorter — a handful of
+glossary entries, not a parallel document. If your brief is longer than the source, you
+have written a second document rather than a key to the first, and that is a failure
+however difficult the source is. The 500-word ceiling is not a licence to approach it.
+
+Include an entry only if a careful reader could misread the document without it. If the
+entry would not be missed, cut it. Never pad a section to look complete. Never restate
+the document's findings as a summary — a summary is not what this brief is for, and a
+reworded copy of the evidence actively harms the downstream reader.

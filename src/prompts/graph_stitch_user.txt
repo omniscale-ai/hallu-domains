@@ -1,0 +1,101 @@
+DOCUMENT:
+{{DOCUMENT}}
+
+CONCEPT INDEX:
+{{INDEX}}
+
+# What to return
+
+Links, and nothing else. Each one joins a concept from ONE chunk to a concept from a
+DIFFERENT chunk. Both ids must appear in the CONCEPT INDEX above.
+
+⛔ You may NOT introduce concepts. If the relationship you want to record needs a concept
+that is not in the index, you cannot record it here -- leave it out. A concept invented at
+this stage is one no pass ever found in the document, and nothing downstream could tell it
+from a fabrication.
+
+⛔ Do not record a relationship between two concepts from the SAME chunk. That chunk was
+already read on its own and those links exist. Yours are the ones distance hid.
+
+# A concept may take part in MANY of these links
+
+There is no limit of one per concept, and no quota per chunk. A central subject of the
+document may connect to a dozen concepts scattered across every other chunk, and every one
+of those is a link you should return. Work through the index concept by concept and ask,
+for each, what ELSE in the document it relates to. Under-linking a central concept is the
+most likely way to leave this job half done.
+
+# What the index is telling you about each concept
+
+The index carries more than names, and the extra fields change what a link between two
+concepts MEANS. Read them before you connect anything.
+
+  attributes         Whatever was recorded about the concept. Some are descriptive
+                     (a region, a year, a magnitude). Others say what KIND OF CLAIM the
+                     concept is -- "role: assumption", "role: caveat on interpretation",
+                     "role: scenario if the current trend continues", "status: not
+                     previously tested". A concept marked that way is something the
+                     document ASSUMES, PROPOSES or WARNS ABOUT, not something it
+                     establishes.
+
+                     ⛔ When you link one of those, say so in the `label` and choose
+                     `attribution` accordingly. A link from an assumption to a finding is
+                     not itself a finding: the document is relating something it took for
+                     granted to something it measured, and the label should read that way
+                     ("assumed to explain", "predicted, contrary to the measured", ...).
+                     Recording it as a plain finding overstates what the document did.
+
+  definition         What the concept means, and CRUCIALLY where the meaning came from:
+
+                       the document's own       the document explained this term
+                       OUTSIDE KNOWLEDGE        a previous pass supplied it from general
+                                                knowledge; the document did NOT say it
+
+                     ⛔ An OUTSIDE KNOWLEDGE definition is not evidence. It may help you
+                     understand what a term refers to, and it can never be your reason for
+                     drawing a link. If the only thing connecting two concepts is what
+                     their outside-knowledge definitions say, there is no link to draw.
+
+  kind               entity, method, measure, process, condition, event, other. Note that
+                     `entity` and `other` are broad buckets and carry little meaning on
+                     their own -- do not read a claim's status off `kind`.
+
+# The relationships worth looking for
+
+These are the ones a chunk-by-chunk reading structurally cannot find:
+
+  - THE SAME THING UNDER TWO NAMES. The same entity discussed in several chunks is
+    several concepts here. Join them with a link whose label says they are the same
+    thing. Do NOT try to merge them.
+  - A CAUSE STATED EARLY, ITS EFFECT REPORTED LATE, or the reverse.
+  - A METHOD IN ONE CHUNK APPLIED TO A MEASURE OR SUBJECT IN ANOTHER.
+  - A CLAIM MADE IN ONE PLACE AND QUALIFIED, EXTENDED OR DENIED IN ANOTHER. A stated
+    negative that spans chunks is exactly the kind of link whose absence misleads a later
+    reader most, so look for these deliberately.
+  - A SEQUENCE the document lays out across its length -- stages, periods, successive
+    events -- where each step was extracted in a different chunk.
+
+# `polarity`, `rationale` and the rest
+
+Fill every field exactly as the extraction pass does. Two points bear repeating:
+
+  - `polarity` is `negated` when the document says the relationship does NOT hold. A
+    relationship whose DIRECTION is negative ("reduces", "curbed", "a downward trend")
+    HOLDS, and is `asserted`.
+  - `basis` is `stated` when the document says the relationship outright, and `inferred`
+    when you reached it by combining separate statements. You can see the whole document,
+    so both are available to you; do not mark something `inferred` that the document
+    states plainly, and do not mark something `stated` that you assembled.
+    An `inferred` link needs an `inference` naming what you combined, the step, and what
+    you could not establish.
+  - `passage` quotes the DOCUMENT.
+
+# Before you answer
+
+  - Does every link cross a chunk boundary? Two ids from the same chunk do not belong here.
+  - Does every id appear in the CONCEPT INDEX?
+  - Have you gone back over the central concepts and given each one every cross-chunk
+    relationship the document supports, rather than a single representative link?
+  - Have you looked specifically for relationships the document DENIES across chunks?
+  - Is any link resting on an OUTSIDE KNOWLEDGE definition rather than on the document?
+    Remove it if so.

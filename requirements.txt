@@ -1,0 +1,52 @@
+# Dependencies for the hallucination-detection pipeline.
+#
+# Python 3.14.3 produced every result committed under results/. The floor is
+# Python 3.12: numpy 2.5.1 below needs it (pandas 3.0.5 and matplotlib 3.11.1
+# need 3.11), so on an older Python `pip install` stops with "No matching
+# distribution".
+#
+# Versions are PINNED so a fresh clone reproduces the committed tables instead of
+# something close to them. Every line below is imported by name somewhere in
+# src/, analysis/, scripts/ or tests/ - checked 2026-09-21, not inherited.
+
+pandas==3.0.5
+numpy==2.5.1
+pyarrow==25.0.0           # reads triviaplus_dataset.parquet - src/loaders/triviaplus.py
+huggingface_hub==1.26.0   # how ClimateCheck is fetched: src/loaders/climatecheck.py
+                          # calls hf_hub_download directly. NOT the `datasets` library.
+requests==2.34.2          # OpenRouter transport - src/client.py
+httpx==0.28.1             # imported directly by tests/test_client_anthropic.py
+anthropic==0.121.0        # first-party SDK for claude-sonnet-5 - src/client_anthropic.py
+python-dotenv==1.2.2      # loads .env (the API keys)
+matplotlib==3.11.1        # contamination-probe figures - src/sample_contamination.py
+pillow==12.3.0            # imported directly by src/media.py (the CAP pictures); it used to arrive
+                          # only as a matplotlib dependency, at whatever version pip chose
+fpdf2==2.8.9              # the MVKG package's documents as PDFs - scripts/mvkg_make_pdfs.py (imported as fpdf).
+                          # Its version decides the PDFs' bytes: a new one makes the write-once build stop
+fonttools==4.63.0         # imported directly by scripts/mvkg_make_pdfs.py (the font check); it arrives with
+                          # matplotlib and fpdf2, pinned here for the same reason as pillow
+pytest==9.1.1
+pytest-xdist==3.8.0       # `pytest -n 3`: tests in parallel worker processes.
+                          # A plugin, imported by no file; without it `-n` is an unknown option
+
+# ---------------------------------------------------------------------------
+# REMOVED 2026-09-21, after checking every import across the shipped packages.
+# Each was listed here and imported by nothing:
+#
+#   datasets      The ClimateCheck loader moved to huggingface_hub.hf_hub_download
+#                 (resolve-by-filename, test parquet only). This package was the
+#                 transitive source of huggingface_hub, which is exactly why
+#                 huggingface_hub is now listed explicitly above - without that
+#                 line, removing this one would break the loader.
+#   scikit-learn  src/score.py imports numpy and the stdlib only; every metric,
+#                 the cluster bootstrap and the confusion matrix are implemented
+#                 there by hand.
+#   tqdm          No progress bars anywhere; run.py prints per-item characters.
+#
+# Re-add any of them only alongside a named importing module. A comment claiming
+# a package is needed is not evidence that it is - that is how `datasets` stayed
+# on this list after the code stopped calling it.
+#
+# NOT a pipeline dependency: python-pptx. The slide deck is edited by
+# scripts that are gitignored and do not ship. Install it into a
+# throwaway venv if you need to touch the .pptx; do not add it here.

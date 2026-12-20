@@ -1,0 +1,19 @@
+# The document
+
+<document>
+{{DOCUMENT}}
+</document>
+
+# The statement
+
+This is the statement someone will later check against the document. It tells you what to
+keep. It is not part of the document and none of it may enter your graph, and you must not
+decide whether it is true.
+
+<statement>
+{{CLAIM}}
+</statement>
+
+{{QUERY_BLOCK}}
+
+Produce the summary graph now.

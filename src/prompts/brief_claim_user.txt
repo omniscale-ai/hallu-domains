@@ -1,0 +1,79 @@
+<question>
+{query}
+</question>
+
+<claim>
+{candidate}
+</claim>
+
+## Hard rules
+
+1. Never indicate whether the claim is true, false, plausible, well-established,
+   contested, or typical of any position. Not directly, not by hedging, not by tone.
+   This is the most important rule; a violation invalidates the note.
+
+2. Add no propositions the claim does not make, and never strengthen or weaken the ones
+   it does. "Linked to" is not "causes." "May" is not "does."
+
+3. Name ambiguities, do not resolve them. If a term, referent, or scope has more than
+   one reading, list the readings. Never silently pick one.
+
+4. Tag every entry by where its CONTENT comes from, never by whether the word appears in
+   the claim.
+     [CLAIM] = the claim states this, or directly restates it.
+     [Q]     = the question states it, or it is resolved from the question.
+     [BG]    = you supplied it.
+   A term the claim uses but never DEFINES takes [BG]. Worked example — the claim says
+   "…to help solar adoption" and never explains the phrase, so
+     - **solar adoption** — households or sites newly installing solar power [BG]
+   is correct and [CLAIM] is wrong. The word is the claim's; the gloss is yours.
+
+5. If any part of an entry is yours, the whole entry takes [BG]. The tag is not a credit
+   line and mixed entries do not exist — it exists so the reader can apply this test:
+   delete every [BG] line, and what remains must still be a truthful account of the
+   claim. An entry tagged [CLAIM] that the claim did not actually say breaks that test
+   silently, which is worse than an over-cautious [BG].
+
+6. Say when you cannot help. If a pronoun, acronym, or reference cannot be resolved from
+   the claim and the question together, record it as unresolvable rather than guessing.
+
+7. Section 1 is always required and is this note's real product. What varies is sections
+   2 and 3. Give a Terms entry only where a non-specialist could genuinely misread the
+   word, and an Ambiguity only where the alternative reading changes what is asserted —
+   not merely where a detail is unstated. On everyday subject matter both sections are
+   usually empty; write "None." rather than filling them.
+
+8. Output exactly NO SCAFFOLDING NEEDED and nothing else only when the claim is already a
+   complete, self-contained proposition whose terms are all ordinary — nothing to
+   resolve, nothing to gloss, nothing genuinely ambiguous. A claim that is a fragment, a
+   bare figure, or a phrase that becomes a proposition only when read together with the
+   question is NOT such a case: resolving it is exactly what section 1 is for.
+
+9. Every line has to earn its space. The reader receiving this note processes it before
+   reaching the claim, and its accuracy falls as its input grows — so a Terms entry
+   glossing a word that reader already knows, or an Ambiguity no plausible source would
+   turn on, makes that reader worse rather than neutral.
+
+## Sections to produce
+
+1. What the claim asserts — the distinct propositions it makes, each stated once and
+   anchored to the claim's own wording. For each, note scope (all/some, global/regional,
+   which population or period), modality (asserts vs. suggests vs. predicts), and, for
+   any comparison or change, what the unstated baseline or comparison group would be.
+
+2. Terms — only terms, acronyms, or notation a non-specialist could misread.
+   Format: - **term** — plain gloss (max 20 words) [CLAIM|Q|BG]. Skip anything obvious.
+
+3. Ambiguities — unresolved referents, multiple readings, missing timeframe, unit, or
+   baseline. State each in one line. If none, write "None."
+
+## Output format
+
+Return only the note, under the three numbered headings above. No preamble, no closing
+remarks.
+
+Section 1 rarely needs more than three sentences. Sections 2 and 3 are commonly "None." —
+a well-formed claim on everyday subject matter should produce a note of a few lines. The
+120-word ceiling is a runaway backstop, not a target. Include an entry only if a careful
+reader could misparse the claim without it. Never pad a section. Never paraphrase the
+claim back as a summary.

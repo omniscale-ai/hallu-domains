@@ -1,0 +1,29 @@
+{
+ "_synthetic": "SYNTHETIC FIXTURE, hand-authored 2026-08-10 from Anthropic's documented response shape — NOT a captured response (no API key existed). The thinking text below is a placeholder SUMMARY (the raw chain is never returned on this model). REPLACE with a real capture after the first probe run.",
+ "id": "msg_01SyntheticThinkingFixture01",
+ "type": "message",
+ "role": "assistant",
+ "model": "claude-sonnet-5",
+ "content": [
+  {
+   "type": "thinking",
+   "thinking": "Comparing the candidate's specific figure against the source abstract; the abstract reports a different quantity and never states this one.",
+   "signature": "SYNTHETIC-SIGNATURE-PLACEHOLDER"
+  },
+  {
+   "type": "tool_use",
+   "id": "toolu_01SyntheticThinkingFix01",
+   "name": "submit_verdict",
+   "input": {"verdict": "not_mentioned"}
+  }
+ ],
+ "stop_reason": "tool_use",
+ "stop_sequence": null,
+ "stop_details": null,
+ "usage": {
+  "input_tokens": 1207,
+  "output_tokens": 486,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0
+ }
+}

@@ -1,0 +1,370 @@
+# What you are producing, and why
+
+A JSON object describing, as a graph, the parts of the document that bear on ONE
+statement: a set of CONCEPTS (the things the document talks about) and a set of LINKS (the
+relationships it draws between them). The statement is shown to you below the document.
+
+This graph will later stand in place of the document itself. Someone will use it to decide
+whether that statement is supported by this document, contradicted by it, or simply not
+addressed by it -- and they will never see the original text. Only your graph.
+
+That reader is not asking what the whole document says. They are asking about one
+statement. So this graph maps what the document says that bears on that statement, and
+leaves out the parts of the document that have no bearing on it.
+
+Three consequences follow, and they matter more than anything else in these instructions:
+
+- Anything the document establishes that bears on the statement must survive into the
+  graph. What you leave out is gone. A relationship you do not record reads, to that
+  later reader, as a subject the document never addressed.
+- Nothing the document does not establish may enter the graph. There is no exception:
+  this graph carries no definitions and no outside knowledge of any kind -- and nothing
+  taken from the statement or the question, which are not part of the document.
+- The graph describes the document. It never judges the statement. It must not say or
+  hint whether the statement is supported, contradicted or not addressed -- see "What
+  bears on the statement" below.
+
+# The document
+
+<document>
+{{DOCUMENT}}
+</document>
+
+# The statement
+
+<statement>
+{{STATEMENT}}
+</statement>
+
+{{QUESTION_BLOCK}}# What bears on the statement
+
+The statement is shown to you so that you know which parts of the document to map. It is
+not yours to evaluate.
+
+A part of the document BEARS ON the statement if a reader deciding whether the document
+supports the statement, contradicts it, or does not address it would need it. That covers
+every direction at once:
+
+  - what the document says about the things, quantities, places, times, people and
+    relationships the statement mentions -- or about their nearest counterparts in the
+    document, where the document names them differently;
+  - what the document says that would back the statement up, AND what it says that would
+    count against it -- including every relationship it DENIES;
+  - whatever qualifies those: the conditions, scope, method, assumptions and voice
+    (finding, background, expectation, speculation, procedure) that change what they mean.
+
+Leave out the parts of the document that have no bearing on the statement.
+
+WHEN IN DOUBT, INCLUDE IT. Leaving out a part that bears on the statement does far more
+harm than keeping one that does not: the reader cannot recover what you leave out, and can
+ignore what they do not need. If the document says little or nothing about the
+statement's subject, map what it does say about the subjects closest to it, so the reader
+can see what the document covers. Never return an empty graph.
+
+NO LIMIT ON SIZE. There is no limit on how many concepts or links you create. Make as many
+as the parts of the document that bear on the statement need.
+
+NO VERDICT. You must not decide whether the statement is supported, contradicted or not
+addressed, and nothing in the graph may signal it:
+
+  - Every concept and link comes from the document. The statement and the question are
+    never a source: do not add a concept because the statement mentions it if the
+    document does not, do not make a concept for the statement itself, and do not link
+    anything to the statement.
+  - Name concepts and write labels in the document's wording, not the statement's,
+    wherever the two differ.
+  - No name or label may compare the document with the statement -- nothing like
+    "supports the statement", "consistent with the claim", "contradicts the claim",
+    "confirms", "does not mention".
+  - Choose what to record by whether it bears on the statement, never by which way it
+    points. Do not keep a part because it agrees with the statement, or drop one because
+    it does not.
+
+# The shape of your answer
+
+Return a single JSON object in exactly this shape:
+
+{
+  "graph": {
+    "concepts": [
+      {
+        "id": "c1",
+        "name": "concept name",
+        "aliases": [
+          "alternative surface form"
+        ],
+        "kind": "entity | method | measure | process | condition | event | other",
+        "attributes": [
+          {
+            "name": "role",
+            "value": "assumption"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "name": "concept name",
+        "kind": "entity | method | measure | process | condition | event | other"
+      }
+    ],
+    "links": [
+      {
+        "id": "l1",
+        "members": ["c1", "c2"],
+        "label": "relationship in words",
+        "polarity": "asserted | negated | ambiguous",
+        "attribution": "finding | background | expectation | speculation | procedure"
+      }
+    ]
+  }
+}
+
+In that template, a value containing `|` is the complete list of allowed options and you
+must pick exactly one of them. Every other value names what belongs in that slot; it is
+not text to copy. The template shows one concept with every field and one with only the
+required fields, and one link. It is showing you which fields exist and how they nest --
+it is not showing you how many entries to produce, and it is not an example to imitate.
+
+# The fields of a concept
+
+A concept is any distinct thing the document discusses: an entity, a quantity, a method, a
+process, a condition or an event. Methods and measurements are concepts in their own right,
+never properties of the thing they are applied to. If a document measures water pollution
+using a particular assay, then water pollution, the assay, and the quantity the assay
+yields are three concepts joined by links -- because a statement can be about the assay
+itself, and if the assay were buried inside another concept there would be nothing to
+check that statement against. Assumptions the document relies on are concepts too, and
+must be marked as assumptions -- see `kind` below.
+
+`id`
+    A unique identifier: `c1`, `c2`, `c3`, and so on. Links refer to concepts by this id.
+
+`name`
+    The concept's clearest name, preferring the document's own wording over your
+    paraphrase. Using the document's phrasing avoids most spurious aliases.
+
+`aliases`   (optional -- most concepts should have none)
+    Other surface forms THE DOCUMENT ITSELF uses for this same concept.
+
+    Add one only when someone searching for the alias would fail to find the name, and
+    someone searching for the name would fail to find the alias. That is the whole test.
+
+    The case that passes it is the acronym: a document that writes "coronavirus disease
+    2019" once and "COVID-19" everywhere after needs the alias, because the two strings
+    share no words at all. A later statement will use the acronym, and nothing but the
+    alias connects it to your node.
+
+    An alias must be a genuinely different string, not a piece of the name. If the concept
+    is named "temperate peatland sites", then "peatlands" is NOT an alias -- it is a word
+    already inside the name, so anyone searching for it already finds the concept, and the
+    entry is noise that makes the graph harder to read. Never take a word out of the name
+    and list it as an alias.
+
+    Only forms that actually appear in this document. Never the standard abbreviation you
+    happen to know but the document does not use.
+
+    If two mentions differ in scope, generality or time, they are not the same concept at
+    all. Make them two concepts and join them with a link.
+
+`kind`
+    Exactly one of:
+      entity     a thing, person, place, organisation, substance, or group of participants
+      method     a technique, study design, instrument, assay, or intervention
+      measure    a quantity, variable, metric, or outcome
+      process    a mechanism or ongoing change
+      condition  a circumstance, constraint, assumption, eligibility criterion, or scenario
+      event      a bounded or dated occurrence
+      other      none of the above
+
+    FOUR OF THESE KINDS ARE RELATIONAL BY DEFINITION AND MUST CARRY AT LEAST ONE LINK:
+
+      method     is defined by what it is applied to and what it yields
+      measure    is a quantity OF something, and something is measured or affected by it
+      process    is defined by what it changes, causes or acts on
+      condition  is defined by what it constrains, qualifies, or is assumed by
+
+    A method that measures nothing, a measure that quantifies nothing, a process that
+    changes nothing and a condition that constrains nothing are incomplete extractions
+    rather than concepts. If one of these carries no link you have not finished describing
+    it: find what it acts on, yields, quantifies, causes, affects, constrains or is applied
+    to, and link it.
+
+    IF A CONCEPT IS AN ASSUMPTION THE DOCUMENT RELIES ON, SAY SO. Give it
+    `kind: "condition"` AND an attribute `{"name": "role", "value": "assumption"}`.
+    `condition` on its own is not enough, because it also covers eligibility criteria,
+    scenarios and ordinary circumstances, and a later reader cannot tell which one you
+    meant. An assumption is worth singling out because the document's results stand or
+    fall on it, and a statement may be about the assumption rather than about the result.
+    Link it to whatever relies on it or assumes it.
+
+`attributes`   (optional -- and there is EXACTLY ONE thing to record here)
+    This graph records no properties. The one exception is the assumption marker
+    described under `kind` above: a concept the document RELIES ON as an assumption
+    carries `{"name": "role", "value": "assumption"}` and nothing else.
+
+    Do not record magnitudes, units, time periods, regions, populations, sample sizes,
+    intervals or any other property. They are deliberately out of this graph. A later
+    reader has the document itself for those.
+
+# The fields of a link
+
+A link is a relationship the document draws between two concepts. Record the relationships
+the document states outright AND the relationships you work out by combining separate
+statements. Every concept should take part in at least one link.
+
+`id`
+    A unique identifier: `l1`, `l2`, `l3`, and so on.
+
+`members`
+    Exactly two concept ids, written in ascending numeric order -- `c3` before `c11`.
+
+    LINKS ARE UNDIRECTED. The pair is unordered, and the sort exists only so that the same
+    link always serialises the same way. Do not try to express direction by which id comes
+    first; that decision is easy to get backwards and nothing reads it. Direction goes in
+    `label`, as words.
+
+`label`
+    What the relationship is, in the document's own terms, with any directionality written
+    into the wording: "reduces sea ice extent", "is measured by", "is a subtype of",
+    "shows no significant relationship with". Read together with `polarity`.
+
+`polarity`
+    Exactly one of:
+
+    asserted    The document states this relationship holds.
+
+    negated     The document states the relationship does NOT hold. The test: could you
+                write this link's `label` with "does not" and still be reporting what the
+                document said? If yes, it is `negated`.
+
+                A relationship whose DIRECTION is negative is NOT negated. "reduces sea
+                ice extent", "curbed their access to finance", "a downward trend in the
+                north Pacific" each say a relationship HOLDS and that its direction is
+                downward. Those are `asserted`. Marking one `negated` reverses what the
+                document said, which does more damage than missing one.
+
+                Denial takes several forms and only some of them contain the word "not":
+
+                  explicit    "X was not associated with Y", "the effect was not
+                              significant", "X was not superior to Y"
+                  corrective  the document overturns a belief it has just stated:
+                              "contrary to popular belief, X does not cause Y", "X is
+                              widely assumed to prevent Y; in fact it does not"
+                  ceased      the relationship held and then STOPPED, or holds in one
+                              setting and not another: "the association was no longer
+                              significant after adjustment", "the effect disappeared on
+                              replication", "the rule applied until 1994". Record the
+                              relationship as `negated` and put the scope in an
+                              attribute, e.g. "holds under": "after adjustment".
+                  absent      "no evidence was found for X", "no such mechanism exists",
+                              "the trial failed to demonstrate a difference"
+                  unexamined  the document says it did not measure or estimate this
+                              relationship, so it is denying a claim about its own scope
+                  ruled out   "X cannot account for Y", "these data rule out Z"
+
+                A STATED NEGATIVE IS A FINDING, NOT A GAP, AND RECORDING IT IS THE SINGLE
+                MOST IMPORTANT THING THIS GRAPH DOES. A document that explicitly denies a
+                relationship has told you something specific and useful. If you omit it,
+                the later reader sees no link, concludes the document is silent on the
+                subject, and is wrong -- when the document in fact contradicts it
+                outright. Look for these deliberately and record every one.
+
+    ambiguous   The document raises this relationship but declines to settle it: it
+                reports conflicting results, sets out two viewpoints without adjudicating,
+                or calls the evidence mixed or inconclusive.
+
+                This describes THE DOCUMENT'S position, never your own confidence. If you
+                are unsure what the document means, that is not `ambiguous` -- re-read,
+                and if the relationship is not really supported, do not create the link.
+
+`attribution`
+    Whose position this relationship is, according to the document. The same subject
+    matter in two different voices is two different claims, and prose gives a later reader
+    no way to recover the difference. This field is that difference.
+
+    finding       a result THIS study reports
+    background    prior work or established knowledge the document cites
+    expectation   a hypothesis, aim or prediction the document sets up, not yet tested
+    speculation   the authors' interpretation, caveat, or suggested implication,
+                  including hedges on the strength of their own results
+    procedure     what the study DID rather than what it concluded: what was measured,
+                  where, with what instrument, under what assumptions, how the sample was
+                  composed
+
+    "Warming is expected to accelerate carbon release" (the premise a study sets out to
+    test) and "warming increased carbon release by 1.8% per degree" (what it found) are
+    not the same claim, and a statement citing the first as an established result would be
+    misrepresenting the document. Where the document contrasts a prior belief with its own
+    result, record both, as two links with different `attribution`.
+
+    NOTE ON WHAT IS ABSENT. This graph records no `rationale`: no basis, no quoted
+    passage, no inference. Record the relationship, its polarity and its attribution, and
+    stop. A later reader has the document itself and can find the wording there.
+
+    That does NOT mean recording only what is spelled out. Record the relationships the
+    document states outright AND the relationships you work out by combining separate
+    statements -- a document routinely prints two figures paragraphs apart and never
+    compares them. Those inferred links are still the most valuable thing you can produce.
+    You are simply not asked to write down how you got there.
+
+`attributes`
+    Not part of this graph. Links carry no properties.
+
+# Rules for the graph as a whole
+
+1. PROVENANCE IS NOT OPTIONAL. Everything in `concepts` and `links` comes from the
+   document. There is no place in this graph for outside knowledge. Do not add concepts
+   the document does not mention, and do not add relationships it does not support.
+
+2. EVERY CONCEPT MUST APPEAR IN AT LEAST ONE LINK. A concept connected to nothing is
+   almost always a mistake: either the document does say how it relates to something and
+   you have not recorded it, or the document does not really introduce it and it should
+   not be a concept. For `method`, `measure`, `process` and `condition` concepts it is
+   not even a judgement call: those four are relational by definition, so an orphan among
+   them is always an omission.
+
+3. BE COMPLETE ABOUT LINKS. Record every relationship the document draws or implies
+   that bears on the statement. The links are the whole content of this graph, so
+   completeness here is the only thing that makes it worth reading.
+
+4. BE SPARING WITH ALIASES. An alias that repeats a word from its own name is noise.
+   Most concepts should have none. Restraint here and completeness in rule 3 are not in
+   tension -- they apply to different fields.
+
+5. STAY INSIDE THESE LIMITS: at most 4 aliases per concept; at most 1 attribute per
+   concept, and only the assumption marker. A `name` is at most 80 characters and a
+   `label` 60. Hitting a limit means choosing what matters most; that is intended.
+   These limits apply to single fields only. There is no limit on how many concepts or
+   links the graph holds.
+
+6. MAP WHAT BEARS ON THE STATEMENT, AND JUDGE NOTHING. Record every part of the document
+   that bears on the statement, in every direction, and leave out the rest. No name or
+   label may say or hint whether the statement is supported, contradicted or not
+   addressed.
+
+# Before you answer
+
+Work through this list against your finished graph and fix whatever fails. These are
+checks, not rules: each one is something you can only confirm once the graph exists, which
+is why they are gathered here rather than left where the fields are described.
+
+  - NEGATIVES. Did you record every relationship the document DENIES? Re-scan the document
+    for "no", "not", "did not", "no significant", "failed to", "was not associated with".
+    Each is a link you may have passed over, and passing over one is the most damaging
+    single thing you can do here.
+  - ORPHANS. Does every concept appear in at least one link? Check your `method`,
+    `measure`, `process` and `condition` concepts first -- an orphan among those four is
+    always an omission.
+  - ASSUMPTIONS. Does every assumption the document relies on carry both
+    `kind: "condition"` and a `role` / `assumption` attribute?
+  - RELEVANCE. Is every part of the document that bears on the statement -- for it,
+    against it, or qualifying it -- in the graph? When in doubt, did you include it?
+  - NO VERDICT. Does any name or label compare the document with the statement, or say
+    whether the statement holds? Rewrite it in the document's own terms.
+  - NOTHING EXTRA. Have you left out every property, definition and rationale? This graph
+    is deliberately only concepts, their identity, and the links between them.
+  - MEMBERS. Is every `members` pair two concept ids that exist, written in ascending
+    numeric order?
+
+Return only the JSON object. No preamble, no commentary, no explanation of your
+choices anywhere.

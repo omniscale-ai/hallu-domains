@@ -1,0 +1,11 @@
+SOURCE:
+{evidence}
+
+SOURCE_GRAPH:
+{graph}
+
+QUERY:
+{query}
+
+CANDIDATE:
+{candidate}

@@ -1,0 +1,29 @@
+I have a list of fact triplets extracted from a claim that made by a language model, please help me for checking whether the fact triplets can be entailed according to the provided reference. 
+The reference is a list of passages, and each of the fact triplets is formatted with ("subject", "predicate", "object").
+The fact triplets were all extracted from the claim, which is provided below. Use the claim ONLY to interpret what each fact triplet means, for example to resolve a pronoun, an abbreviation or an implicit subject inside the triplet. Judge ONLY the fact triplets themselves, not the rest of the claim.
+
+If the fact triplet is supported by ANY passage in the reference, answer 'Entailment'. 
+If NO passage in the reference entail the fact triplet, and the fact triplet is contradicted with some passage in the reference, answer 'Contradiction'.
+If NO passage entail or contradict with the fact triplet, or DOES NOT contain information to verify the fact triplet, answer 'Neutral'. 
+
+Please DO NOT use your own knowledge for the judgement, just compare the reference and the fact triplet (read in the context of the claim) to get the answer.
+
+### Reference:
+[REFERENCE]
+
+### Claim:
+[CLAIM]
+
+### Fact triplets:
+[FACT_TRIPLETS]
+
+
+Your answer should always be only a list of labels, each of the labels is a single word in ['Entailment', 'Neutral', 'Contradiction'], for example, you should output a list like follows:
+
+Entailment
+Neutral
+Contradiction
+Neutral
+
+
+DO NOT add explanations or you own reasoning to the output, only output the label list.

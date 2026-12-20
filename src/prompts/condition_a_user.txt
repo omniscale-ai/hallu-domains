@@ -1,0 +1,8 @@
+SOURCE:
+{evidence}
+
+QUERY:
+{query}
+
+CANDIDATE:
+{candidate}

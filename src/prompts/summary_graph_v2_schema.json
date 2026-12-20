@@ -1,0 +1,432 @@
+{
+  "type": "object",
+  "properties": {
+    "summary_graph": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "summaries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "gist": {
+                    "type": "string"
+                  },
+                  "aliases": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "gist",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "links": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "members": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "polarity": {
+                    "enum": [
+                      "asserted",
+                      "negated",
+                      "ambiguous"
+                    ]
+                  },
+                  "attribution": {
+                    "enum": [
+                      "finding",
+                      "background",
+                      "expectation",
+                      "speculation",
+                      "procedure"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "object",
+                    "properties": {
+                      "basis": {
+                        "enum": [
+                          "stated",
+                          "inferred"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "basis"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "members",
+                  "label",
+                  "polarity",
+                  "attribution",
+                  "rationale"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "summaries",
+            "links"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "summary_graph": {
+              "type": "object",
+              "properties": {
+                "summaries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "gist": {
+                        "type": "string"
+                      },
+                      "aliases": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "gist",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "members": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "polarity": {
+                        "enum": [
+                          "asserted",
+                          "negated",
+                          "ambiguous"
+                        ]
+                      },
+                      "attribution": {
+                        "enum": [
+                          "finding",
+                          "background",
+                          "expectation",
+                          "speculation",
+                          "procedure"
+                        ]
+                      },
+                      "rationale": {
+                        "type": "object",
+                        "properties": {
+                          "basis": {
+                            "enum": [
+                              "stated",
+                              "inferred"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "basis"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "members",
+                      "label",
+                      "polarity",
+                      "attribution",
+                      "rationale"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "summaries",
+                "links"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "summary_graph"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "summaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "gist": {
+                  "type": "string"
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "gist",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "label": {
+                  "type": "string"
+                },
+                "polarity": {
+                  "enum": [
+                    "asserted",
+                    "negated",
+                    "ambiguous"
+                  ]
+                },
+                "attribution": {
+                  "enum": [
+                    "finding",
+                    "background",
+                    "expectation",
+                    "speculation",
+                    "procedure"
+                  ]
+                },
+                "rationale": {
+                  "type": "object",
+                  "properties": {
+                    "basis": {
+                      "enum": [
+                        "stated",
+                        "inferred"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "basis"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "members",
+                "label",
+                "polarity",
+                "attribution",
+                "rationale"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "summaries",
+          "links"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "summary_graph": {
+            "type": "object",
+            "properties": {
+              "summaries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "gist": {
+                      "type": "string"
+                    },
+                    "aliases": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "gist",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "polarity": {
+                      "enum": [
+                        "asserted",
+                        "negated",
+                        "ambiguous"
+                      ]
+                    },
+                    "attribution": {
+                      "enum": [
+                        "finding",
+                        "background",
+                        "expectation",
+                        "speculation",
+                        "procedure"
+                      ]
+                    },
+                    "rationale": {
+                      "type": "object",
+                      "properties": {
+                        "basis": {
+                          "enum": [
+                            "stated",
+                            "inferred"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "basis"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "members",
+                    "label",
+                    "polarity",
+                    "attribution",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "summaries",
+              "links"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "summary_graph"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "minProperties": 1,
+  "maxProperties": 2
+}

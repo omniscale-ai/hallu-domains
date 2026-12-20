@@ -1,0 +1,14 @@
+SOURCE_BRIEF:
+{source_brief}
+
+SOURCE:
+{evidence}
+
+QUERY:
+{query}
+
+CLAIM_NOTE:
+{claim_note}
+
+CANDIDATE:
+{candidate}

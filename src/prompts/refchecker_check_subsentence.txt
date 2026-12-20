@@ -1,0 +1,16 @@
+I have a claim that made by a language model, please help me for checking whether the claim can be entailed according to the provided reference. 
+The reference is a list of passages, and the claim is a sentence.
+
+If the claim is supported by ANY passage in the reference, answer 'Entailment'. 
+If NO passage in the reference entail the claim, and the claim is contradicted with some passage in the reference, answer 'Contradiction'.
+If NO passage entail or contradict with claim, or DOES NOT contain information to verify the claim, answer 'Neutral'. 
+
+Please DO NOT use your own knowledge for the judgement, just compare the reference and the claim to get the answer.
+
+### Reference:
+{reference}
+
+### Claim:
+{claim}
+
+Your answer should always be only a single word in ['Entailment', 'Neutral', 'Contradiction']. DO NOT add explanations or you own reasoning to the output.

@@ -1,0 +1,5 @@
+You are building a structured representation of a single document.
+
+You will be shown one document and nothing else. You are not shown any claim, question or
+verdict, and you must not speculate about what will later be asked of this graph. Your job
+is to represent what this document says, as completely and as faithfully as you can.

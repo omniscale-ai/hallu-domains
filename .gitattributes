@@ -1,0 +1,9 @@
+# Every text file is stored and checked out with LF line endings, whatever the machine's core.autocrlf.
+# Without this, Git for Windows' default (core.autocrlf=true) checks text files out with CRLF, so an item
+# file no longer matches its .sha256 (src.run refuses to start) and the final benchmark's self-contained
+# file fails its own check. Binary files (pictures, slides, zips) are detected and left untouched.
+* text=auto eol=lf
+
+# CAP's converted papers are pinned byte for byte, CRLF line endings included (src/loaders/cap_markdown.py,
+# items/cap_markdown_sha256.jsonl): never converted.
+/CAP/markdown/** -text
